@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day 2026</title>
+    <style>
+        :root { --accent: #ff2d55; --bg: #0f0f0f; }
+        body { background: var(--bg); color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        
+        #container { width: 90%; max-width: 400px; padding: 20px; text-align: left; }
+        
+        .progress-bar { width: 100%; height: 2px; background: #333; margin-bottom: 30px; }
+        #progress { width: 33%; height: 100%; background: var(--accent); transition: 0.4s; }
+
+        .question { font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.5px; }
+        .sub-text { color: #888; margin-bottom: 30px; font-size: 0.9rem; }
+
+        .btn { display: block; width: 100%; background: #1a1a1a; border: 1px solid #333; color: #fff; padding: 18px; margin-bottom: 12px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 1rem; transition: 0.2s; }
+        .btn:hover { background: #222; border-color: var(--accent); }
+
+        #final-msg { display: none; }
+        .rose-icon { color: var(--accent); font-size: 2rem; margin-bottom: 10px; }
+        .big-text { font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 15px; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="quiz">
+            <div class="progress-bar"><div id="progress"></div></div>
+            <div id="content">
+                <div class="question">Accessing encrypted message...</div>
+                <p class="sub-text">Authentication required to proceed.</p>
+                <button class="btn" onclick="next(1)">Confirm Identity</button>
+                <button class="btn" onclick="next(1)">Guest Access</button>
+            </div>
+        </div>
+
+        <div id="final-msg">
+            <div class="rose-icon">🌹</div>
+            <div class="big-text">HAPPY<br>ROSE DAY.</div>
+            <p style="color: #888; line-height: 1.6; margin-bottom: 30px;">
+                Just wanted to send something different. No big speech, just letting you know I love you and I’m glad you’re around.
+            </p>
+            <div style="font-size: 0.8rem; letter-spacing: 2px; color: var(--accent); font-weight: bold;">[ MESSAGE ENDS ]</div>
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            {
+                q: "Current Mood?",
+                sub: "Select an honest status update.",
+                options: ["Vibing", "Doing great now"]
+            },
+            {
+                q: "Final Step",
+                sub: "Authorize the Rose Day transmission.",
+                options: ["Unlock Message", "View Content"]
+            }
+        ];
+
+        let current = 0;
+
+        function next() {
+            if (current < steps.length) {
+                const quiz = document.getElementById('content');
+                const progress = document.getElementById('progress');
+                
+                quiz.style.opacity = 0;
+                
+                setTimeout(() => {
+                    const data = steps[current];
+                    quiz.innerHTML = `
+                        <div class="question">${data.q}</div>
+                        <p class="sub-text">${data.sub}</p>
+                        <button class="btn" onclick="next()">${data.options[0]}</button>
+                        <button class="btn" onclick="next()">${data.options[1]}</button>
+                    `;
+                    current++;
+                    progress.style.width = ((current + 1) * 33) + '%';
+                    quiz.style.opacity = 1;
+                }, 300);
+            } else {
+                document.getElementById('quiz').style.display = 'none';
+                document.getElementById('final-msg').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
